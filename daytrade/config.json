@@ -1,0 +1,47 @@
+{
+  "agents": {
+    "satoshi": {
+      "strategy": "crypto_daytrade_trend",
+      "capital": 10000,
+      "risk_pct": 0.005,
+      "max_position_pct": 0.5,
+      "max_positions": 1,
+      "max_trades_day": 4,
+      "dailyLoss": 150,
+      "goal": 600,
+      "lossLimit": 400
+    },
+    "turbo": {
+      "strategy": "crypto_daytrade_momentum",
+      "capital": 10000,
+      "risk_pct": 0.005,
+      "max_position_pct": 0.4,
+      "max_positions": 2,
+      "max_trades_day": 6,
+      "dailyLoss": 150,
+      "goal": 800,
+      "lossLimit": 500
+    }
+  },
+  "crypto": {
+    "start": "2026-12-06T15:00:00",
+    "end": "2026-12-21T15:00:00",
+    "fees_per_side": 0.001,
+    "trend": [
+      "BTC",
+      "ETH"
+    ],
+    "alts": [
+      "SOL",
+      "BNB",
+      "XRP",
+      "ADA",
+      "DOGE",
+      "AVAX",
+      "LINK",
+      "DOT",
+      "LTC",
+      "BCH"
+    ]
+  }
+}
