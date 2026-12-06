@@ -94,6 +94,100 @@ def brt(ts):
     return ts - BRT
 
 
+PERFIS = {
+    "satoshi": {"nome": "Satoshi Rompimento", "cargo": "Day trader de BTC e ETH", "cor": "#fab005",
+                "skill": "day trade de tendência (candles de 15 min)",
+                "descricao": "Compra BTC ou ETH quando o preço rompe a máxima dos últimos 8 candles de 15 minutos, "
+                             "com a média de 9 acima da de 21 e o preço acima do VWAP do dia. Stop de 1,5 ATR, "
+                             "alvo de 2x o risco, tudo zerado até 23:45."},
+    "turbo": {"nome": "Turbo Momento", "cargo": "Day trader de altcoins", "cor": "#7950f2",
+              "skill": "day trade de momento (candles de 15 min)",
+              "descricao": "Compra a altcoin mais forte das últimas 4 horas (alta de 2% ou mais) quando o volume do "
+                           "candle é o dobro da média e o preço está acima do VWAP. Stop de 1,5 ATR, alvo de 2x o "
+                           "risco, saída em até 2 horas."},
+}
+
+
+def escritorio(bars, fx, st, meta, latest_open, start, end):
+    """Resumo no formato do escritório virtual (docs/index.html lê docs/daytrade.json)."""
+    fee = CC["fees_per_side"]
+    rate = fx_on(fx, latest_open)
+    agora = brt(min(latest_open, end))
+    hoje = agora.strftime("%Y-%m-%d")
+    btc = bars["BTC"].iloc[-1]
+    regime = "BTC acima da média de 100 (pode comprar)" if btc.Close >= btc.ema100 else "BTC abaixo da média de 100 (sem compras)"
+    dias = pd.date_range(brt(start).normalize(), max(brt(start), agora).normalize(), freq="D")
+    equipe = []
+    for aid, a in CFG["agents"].items():
+        cap = float(a["capital"])
+        mine = [x for x in st["trades"] if x["agentId"] == aid]
+        pos = [p for p in st["positions"] if p["agentId"] == aid]
+        realizado = sum(x["pnl"] for x in mine)
+        aberto = custo = 0.0
+        posicoes = {}
+        for p in pos:
+            b = bars.get(p["symbol"])
+            px = float(b["Close"].iloc[-1]) if b is not None else p["entry"]
+            aberto += ((px - p["entry"]) - fee * p["entry"]) * p["qty"] * rate
+            custo += p["entry"] * p["qty"] * rate
+            posicoes[p["symbol"]] = {"qtd": float(round(p["qty"], 6)), "preco_medio": r2(p["entry"] * rate),
+                                     "preco_atual": r2(px * rate),
+                                     "data_entrada": brt(pd.Timestamp(p["openedAt"])).strftime("%Y-%m-%d")}
+        patrimonio = cap + realizado + aberto
+        hist = [{"data": d.strftime("%Y-%m-%d"),
+                 "patrimonio": r2(cap + sum(x["pnl"] for x in mine if x["closedAt"] <= d.strftime("%Y-%m-%d")))}
+                for d in dias]
+        hist[-1]["patrimonio"] = r2(patrimonio)
+        pico, queda = cap, 0.0
+        for h in hist:
+            pico = max(pico, h["patrimonio"])
+            queda = max(queda, (pico - h["patrimonio"]) / pico * 100)
+        dia = sum(x["pnl"] for x in mine if x["closedAt"] == hoje)
+        if meta.get("status") in ("aguardando início", "encerrado"):
+            status = meta["status"]
+        elif dia <= -a["dailyLoss"] or realizado <= -a["lossLimit"]:
+            status = "pausado"
+        elif patrimonio - cap >= a["goal"]:
+            status = "meta batida"
+        elif pos:
+            status = "posicionado"
+        else:
+            status = "aguardando sinal"
+        ordens = []
+        for x in mine:
+            ordens.append((x["openedAt"] + x["openedTime"], {"data": x["openedAt"], "ticker": x["symbol"], "lado": "compra",
+                           "motivo": f'entrou às {x["openedTime"]} a US$ {x["entry"]:,.2f}'}))
+            ordens.append((x["closedAt"] + x["closedTime"], {"data": x["closedAt"], "ticker": x["symbol"], "lado": "venda",
+                           "motivo": f'{x["reason"]} às {x["closedTime"]} · R$ {x["pnl"]:+.2f}'.replace(".", ","),
+                           "resultado": x["pnl"],
+                           "resultado_pct": round(x["pnl_usd"] / (x["entry"] * x["qty"]) * 100, 2) if x["qty"] else 0.0}))
+        for p in pos:
+            t = brt(pd.Timestamp(p["openedAt"]))
+            ordens.append((t.strftime("%Y-%m-%d%H:%M"), {"data": t.strftime("%Y-%m-%d"), "ticker": p["symbol"], "lado": "compra",
+                           "motivo": f'entrou às {t:%H:%M} a US$ {p["entry"]:,.2f} · stop US$ {p["stop"]:,.2f}, alvo US$ {p["target"]:,.2f}'}))
+        ordens.sort(key=lambda o: o[0])
+        equipe.append({
+            "id": aid, **PERFIS[aid], "mercado": "DAY TRADE", "estrategia": a["strategy"],
+            "capital": cap, "meta_mensal": round(a["goal"] / cap * 100, 2), "meta_rotulo": "Meta do teste",
+            "metricas": {"patrimonio": r2(patrimonio), "caixa": r2(cap + realizado - custo),
+                         "retorno_total": round((patrimonio / cap - 1) * 100, 2),
+                         "retorno_mes": round((patrimonio / cap - 1) * 100, 2),
+                         "progresso_meta": round((patrimonio - cap) / a["goal"] * 100, 1),
+                         "operacoes": len(mine),
+                         "acerto": round(sum(1 for x in mine if x["pnl"] > 0) / len(mine) * 100, 1) if mine else None,
+                         "drawdown_max": round(queda, 2), "status": status, "mes": hoje[:7],
+                         "resultado_dia": r2(dia)},
+            "posicoes": posicoes, "trades": [o for _, o in ordens[-80:]], "historico": hist,
+            "metas_passadas": {}, "regime": regime, "ultima_barra": agora.strftime("%Y-%m-%d %H:%M")})
+    docs = ROOT.parent / "docs"
+    docs.mkdir(exist_ok=True)
+    (docs / "daytrade.json").write_text(json.dumps({
+        "atualizado_em": pd.Timestamp.now("UTC").isoformat(timespec="seconds"),
+        "teste": {"inicio": brt(start).strftime("%d/%m %H:%M"), "fim": brt(end).strftime("%d/%m %H:%M"),
+                  "status": meta.get("status")},
+        "equipe": equipe}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", help="pasta com CSVs de teste")
@@ -225,6 +319,7 @@ def main():
     write("dt_positions.json", st["positions"]); write("dt_pending.json", st["pending"])
     write("dt_trades.json", st["trades"]); write("dt_meta.json", meta)
     write("dt_log.json", (read("dt_log.json", []) + log)[-800:])
+    escritorio(bars, fx, st, meta, latest_open, start, end)
     tot = {a: round(pnl_of(a, ""), 2) for a in ("satoshi", "turbo")}
     print("\n".join(log[-40:]) if log else "nenhum candle novo")
     print("Resultado acumulado do teste (R$):", tot)
