@@ -1,0 +1,188 @@
+{
+ "agentes": {
+  "vera": {
+   "caixa": 10000.0,
+   "posicoes": {},
+   "trades": [],
+   "historico": [
+    {
+     "data": "2026-12-04",
+     "patrimonio": 10000.0
+    }
+   ],
+   "ultima_barra": "2026-12-04",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {}
+  },
+  "caio": {
+   "caixa": 69.22709362602336,
+   "posicoes": {
+    "VIVT3": {
+     "qtd": 96,
+     "preco_medio": 34.540001,
+     "custo_total": 3317.5,
+     "data_entrada": "2026-12-04",
+     "maxima": 34.540000915527344,
+     "barras": 0,
+     "motivo": "top 3 de momento (+15.5% em 3 meses)",
+     "preco_atual": 34.540001
+    },
+    "SBSP3": {
+     "qtd": 115,
+     "preco_medio": 28.75,
+     "custo_total": 3307.9,
+     "data_entrada": "2026-12-04",
+     "maxima": 28.75,
+     "barras": 0,
+     "motivo": "top 3 de momento (+13.0% em 3 meses)",
+     "preco_atual": 28.75
+    },
+    "SUZB3": {
+     "qtd": 63,
+     "preco_medio": 52.439999,
+     "custo_total": 3305.37,
+     "data_entrada": "2026-12-04",
+     "maxima": 52.439998626708984,
+     "barras": 0,
+     "motivo": "top 3 de momento (+12.2% em 3 meses)",
+     "preco_atual": 52.439999
+    }
+   },
+   "trades": [
+    {
+     "data": "2026-12-04",
+     "ticker": "VIVT3",
+     "lado": "compra",
+     "qtd": 96,
+     "preco": 34.540001,
+     "motivo": "top 3 de momento (+15.5% em 3 meses)"
+    },
+    {
+     "data": "2026-12-04",
+     "ticker": "SBSP3",
+     "lado": "compra",
+     "qtd": 115,
+     "preco": 28.75,
+     "motivo": "top 3 de momento (+13.0% em 3 meses)"
+    },
+    {
+     "data": "2026-12-04",
+     "ticker": "SUZB3",
+     "lado": "compra",
+     "qtd": 63,
+     "preco": 52.439999,
+     "motivo": "top 3 de momento (+12.2% em 3 meses)"
+    }
+   ],
+   "historico": [
+    {
+     "data": "2026-12-04",
+     "patrimonio": 9995.04
+    }
+   ],
+   "ultima_barra": "2026-12-04",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {},
+   "ultima_rotacao": "2026-49",
+   "alvo_tamanho": 3
+  },
+  "dora": {
+   "caixa": 10000.0,
+   "posicoes": {},
+   "trades": [],
+   "historico": [
+    {
+     "data": "2026-12-04",
+     "patrimonio": 10000.0
+    }
+   ],
+   "ultima_barra": "2026-12-04",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {}
+  },
+  "teo": {
+   "caixa": 7515.1782282052045,
+   "posicoes": {
+    "KLBN11": {
+     "qtd": 159,
+     "preco_medio": 15.62,
+     "custo_total": 2484.82,
+     "data_entrada": "2026-12-04",
+     "maxima": 15.619999885559082,
+     "barras": 0,
+     "motivo": "fechou abaixo da banda de Bollinger",
+     "preco_atual": 15.62
+    }
+   },
+   "trades": [
+    {
+     "data": "2026-12-04",
+     "ticker": "KLBN11",
+     "lado": "compra",
+     "qtd": 159,
+     "preco": 15.62,
+     "motivo": "fechou abaixo da banda de Bollinger"
+    }
+   ],
+   "historico": [
+    {
+     "data": "2026-12-04",
+     "patrimonio": 9998.76
+    }
+   ],
+   "ultima_barra": "2026-12-04",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {}
+  },
+  "cris": {
+   "caixa": 10000.0,
+   "posicoes": {},
+   "trades": [],
+   "historico": [
+    {
+     "data": "2026-12-05",
+     "patrimonio": 10000.0
+    }
+   ],
+   "ultima_barra": "2026-12-05",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {},
+   "regime": "baixa",
+   "alvo_tamanho": 3
+  },
+  "bia": {
+   "caixa": 10000.0,
+   "posicoes": {},
+   "trades": [],
+   "historico": [
+    {
+     "data": "2026-12-05",
+     "patrimonio": 10000.0
+    }
+   ],
+   "ultima_barra": "2026-12-05",
+   "mes_ref": "2026-12",
+   "patrimonio_inicio_mes": 10000.0,
+   "pico_mes": 10000.0,
+   "pausado": false,
+   "metas": {}
+  }
+ },
+ "atualizado_em": "2026-12-06T14:02:29+00:00",
+ "sintetico": false
+}

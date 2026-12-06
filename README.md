@@ -36,5 +36,16 @@ Nomes, metas, capital e cores ficam em `mesa/agentes.py`; as regras em `mesa/est
 Para testar sem internet: `python -m mesa.motor --sintetico --aquecer 60`.
 
 <!-- PLACAR -->
-O placar aparece aqui depois da primeira rodada.
+### Placar da mesa — atualizado 2026-12-06T14:02:29+00:00 (UTC)
+
+| Agente | Mercado | Patrimônio | Mês | Meta | Total | Acerto | Status | Posições |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Vera Rompimento | B3 | R$ 10.000,00 | +0.00% | 3.0% | +0.00% | - | aguardando sinal | - |
+| Dora Dividendos | B3 | R$ 10.000,00 | +0.00% | 1.5% | +0.00% | - | aguardando sinal | - |
+| Cris Regime | CRIPTO | R$ 10.000,00 | +0.00% | 4.0% | +0.00% | - | aguardando sinal | - |
+| Bia Explosão | CRIPTO | R$ 10.000,00 | +0.00% | 5.0% | +0.00% | - | aguardando sinal | - |
+| Teo Retorno | B3 | R$ 9.998,76 | -0.01% | 2.0% | -0.01% | - | posicionado | KLBN11 |
+| Caio Momento | B3 | R$ 9.995,04 | -0.05% | 2.5% | -0.05% | - | posicionado | VIVT3, SBSP3, SUZB3 |
+
+**Mesa inteira:** R$ 59.993,80 (-0.01% sobre R$ 60.000,00)
 <!-- /PLACAR -->
