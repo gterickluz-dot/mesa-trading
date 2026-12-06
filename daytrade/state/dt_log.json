@@ -1,1 +1,20 @@
-[]
+[
+ "06/12 12:15 satoshi: sinal em ETH",
+ "06/12 12:15 turbo: sinal em DOGE",
+ "06/12 12:30 satoshi: comprou ETH a US$ 1,441.2500",
+ "06/12 12:30 turbo: comprou DOGE a US$ 0.0496",
+ "06/12 12:30 turbo: sinal em ADA",
+ "06/12 12:45 turbo: comprou ADA a US$ 0.1301",
+ "06/12 14:15 satoshi: vendeu ETH (stop) R$ -6.64",
+ "06/12 14:30 turbo: vendeu DOGE (tempo) R$ -42.16",
+ "06/12 14:45 turbo: vendeu ADA (tempo) R$ -31.59",
+ "06/12 16:45 satoshi: sinal em BTC",
+ "06/12 17:00 satoshi: comprou BTC a US$ 46,631.7109",
+ "06/12 17:30 turbo: sinal em LTC",
+ "06/12 17:45 turbo: comprou LTC a US$ 34.8260",
+ "06/12 17:45 turbo: sinal em BCH",
+ "06/12 18:00 turbo: comprou BCH a US$ 182.1100",
+ "06/12 18:00 turbo: vendeu LTC (stop) R$ -47.45",
+ "06/12 19:00 satoshi: vendeu BTC (stop) R$ -54.47",
+ "06/12 19:00 turbo: vendeu BCH (stop) R$ -56.74"
+]
