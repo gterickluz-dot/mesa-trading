@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesa de Trading — Escritório dos agentes</title>
-<meta name="description" content="Escritório virtual da mesa de trading simulada: seis agentes na B3 e em cripto, cada um com sua meta mensal.">
+<meta name="description" content="Escritório virtual da mesa de trading simulada: agentes na B3, em cripto e no day trade, cada um com sua meta.">
 <meta name="theme-color" content="#14161a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -111,11 +111,13 @@ const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct = v => (v>0?'+':'') + v.toFixed(2).replace('.',',') + '%';
 const cls = v => v>0 ? 'up' : v<0 ? 'down' : '';
 let D, sel;
+const DT_IDS = ['satoshi','turbo'];
 
 async function carregar(){
   try{ const r = await fetch('data.json?'+Date.now()); if(!r.ok) throw 0; D = await r.json(); }
   catch(e){ D = window.MESA_DATA; }
   if(!D){ document.getElementById('selo').textContent='sem dados ainda: rode o workflow'; return; }
+  try{ const r = await fetch('daytrade.json?'+Date.now()); if(r.ok){ const dt = await r.json(); D.equipe = D.equipe.filter(a=>!DT_IDS.includes(a.id)).concat(dt.equipe||[]); D.daytrade = dt; } }catch(e){}
   sel = sel || D.equipe[0].id;
   render();
 }
@@ -136,7 +138,8 @@ function render(){
 }
 
 /* ---------- escritório isométrico ---------- */
-const S = 44, OX = 530, OY = 210;
+const S = 44, OY = 210;
+let OX = 530;
 const iso = (x,y,z=0) => [OX + (x-y)*S*0.866, OY + (x+y)*S*0.5 - z*S];
 const pts = a => a.map(p=>iso(...p).map(n=>n.toFixed(1)).join(',')).join(' ');
 const poly = (a,f,extra='') => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
@@ -148,29 +151,30 @@ function caixa(x,y,z,w,d,h,top,left,right){
 function tom(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
   r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return `rgb(${Math.min(r,255)},${Math.min(g,255)},${Math.min(b,255)})`}
 
-const LUGARES = {vera:[1.8,1.6],caio:[1.8,6],dora:[6.2,1.6],teo:[6.2,6],cris:[10.6,1.6],bia:[10.6,6]};
+const LUGARES = {vera:[1.8,1.6],caio:[1.8,6],dora:[6.2,1.6],teo:[6.2,6],cris:[10.6,1.6],bia:[10.6,6],satoshi:[15,1.6],turbo:[15,6]};
 function sala(){
-  const W=14, Dp=10;
+  const dt = D.equipe.some(a=>DT_IDS.includes(a.id)), W = dt?18.4:14, Dp=10;
+  OX = dt?450:530; document.getElementById('sala').setAttribute('viewBox', dt?'0 0 1200 860':'0 0 1200 800');
   let s = '';
   // piso
-  for(let i=0;i<W;i++)for(let j=0;j<Dp;j++) s += poly([[i,j,0],[i+1,j,0],[i+1,j+1,0],[i,j+1,0]], (i+j)%2?'#2a2f37':'#262b32','stroke="#20242a" stroke-width="1"');
+  for(let i=0;i<W;i++)for(let j=0;j<Dp;j++) s += poly([[i,j,0],[i+1,j,0],[i+1,j+1,0],[i,j+1,0]], i>=14?((i+j)%2?'#302c26':'#2b2822'):((i+j)%2?'#2a2f37':'#262b32'),'stroke="#20242a" stroke-width="1"');
   // paredes
   s += poly([[0,0,0],[W,0,0],[W,0,4],[0,0,4]],'#30353e') + poly([[0,0,0],[0,Dp,0],[0,Dp,4],[0,0,4]],'#282c34');
   // janelas
-  for(const x of [1.5,5.5,9.5]) s += poly([[x,0,1.6],[x+2.4,0,1.6],[x+2.4,0,3.4],[x,0,3.4]],'#3b5068') + poly([[x+1.15,0,1.6],[x+1.25,0,1.6],[x+1.25,0,3.4],[x+1.15,0,3.4]],'#30353e');
+  for(const x of (dt?[1.5,5.5,9.5,14.5]:[1.5,5.5,9.5])) s += poly([[x,0,1.6],[x+2.4,0,1.6],[x+2.4,0,3.4],[x,0,3.4]],'#3b5068') + poly([[x+1.15,0,1.6],[x+1.25,0,1.6],[x+1.25,0,3.4],[x+1.15,0,3.4]],'#30353e');
   // placas de área
   const placa = (x,y,t)=>{const [px,py]=iso(x,y,0);return `<text x="${px}" y="${py}" fill="#6c7480" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle" transform="rotate(0)">${t}</text>`};
-  s += placa(5.2,10.4,'TIME B3') + placa(12.4,10.4,'TIME CRIPTO');
+  s += placa(5.2,10.4,'TIME B3') + placa(12.4,10.4,'TIME CRIPTO') + (dt?placa(17,10.4,'DAY TRADE'):'');
   // quadro com placar no fundo
   s += poly([[0,3.4,1.4],[0,6.6,1.4],[0,6.6,3.4],[0,3.4,3.4]],'#e9ecef') ;
   const tot = D.equipe.reduce((a,b)=>a+b.metricas.patrimonio,0), cap = D.equipe.reduce((a,b)=>a+b.capital,0);
   const [qx,qy] = iso(0,5,2.55);
   s += `<text x="${qx}" y="${qy}" font-size="14" font-weight="700" fill="${tot>=cap?'#2b8a3e':'#c92a2a'}" text-anchor="middle" class="mono">${pct((tot/cap-1)*100)}</text>`;
   // plantas
-  for(const [x,y] of [[13,0.6],[0.6,9]]) s += caixa(x-.3,y-.3,0,.6,.6,.5,'#5c4a3a','#4a3a2d','#3b2f25') + `<circle cx="${iso(x,y,1.1)[0]}" cy="${iso(x,y,1.1)[1]}" r="18" fill="#2f9e44"/><circle cx="${iso(x,y,1.5)[0]+6}" cy="${iso(x,y,1.5)[1]}" r="12" fill="#40c057"/>`;
+  for(const [x,y] of [[W-1,0.6],[0.6,9]]) s += caixa(x-.3,y-.3,0,.6,.6,.5,'#5c4a3a','#4a3a2d','#3b2f25') + `<circle cx="${iso(x,y,1.1)[0]}" cy="${iso(x,y,1.1)[1]}" r="18" fill="#2f9e44"/><circle cx="${iso(x,y,1.5)[0]+6}" cy="${iso(x,y,1.5)[1]}" r="12" fill="#40c057"/>`;
 
   // mesas (desenhar de trás para frente)
-  const ordem = [...D.equipe].sort((a,b)=>(LUGARES[a.id][0]+LUGARES[a.id][1])-(LUGARES[b.id][0]+LUGARES[b.id][1]));
+  const ordem = D.equipe.filter(a=>LUGARES[a.id]).sort((a,b)=>(LUGARES[a.id][0]+LUGARES[a.id][1])-(LUGARES[b.id][0]+LUGARES[b.id][1]));
   for(const a of ordem){
     const [x,y] = LUGARES[a.id], m = a.metricas, pos = m.retorno_mes>=0, pz = m.status==='pausado';
     let g = `<g class="mesa ${a.id===sel?'ativa':''}" data-id="${a.id}" tabindex="0" role="button" aria-label="${a.nome}, mês ${pct(m.retorno_mes)}">`;
@@ -222,9 +226,9 @@ function equipe(){
     const m=a.metricas, prog=Math.max(0,Math.min(100,m.progresso_meta));
     return `<button class="card ${a.id===sel?'ativa':''}" data-id="${a.id}" style="--c:${a.cor}">
       <div class="cab"><div class="av">${a.nome[0]}</div><div><b>${a.nome}</b><small>${a.cargo} · ${a.mercado}</small></div><span class="tag ${rot[m.status]||''}">${m.status}</span></div>
-      <div class="nums"><div><small>Patrimônio</small><span class="mono">${brl(m.patrimonio)}</span></div><div style="text-align:right"><small>No mês</small><span class="mono ${cls(m.retorno_mes)}">${pct(m.retorno_mes)}</span></div></div>
+      <div class="nums"><div><small>Patrimônio</small><span class="mono">${brl(m.patrimonio)}</span></div><div style="text-align:right"><small>${a.meta_rotulo?'No teste':'No mês'}</small><span class="mono ${cls(m.retorno_mes)}">${pct(m.retorno_mes)}</span></div></div>
       <div class="barra"><i style="width:${prog}%"></i></div>
-      <div class="barra-txt"><span>Meta do mês: ${a.meta_mensal.toString().replace('.',',')}%</span><span>${m.progresso_meta>0?Math.round(m.progresso_meta):0}% da meta</span></div>
+      <div class="barra-txt"><span>${a.meta_rotulo||'Meta do mês'}: ${a.meta_mensal.toString().replace('.',',')}%</span><span>${m.progresso_meta>0?Math.round(m.progresso_meta):0}% da meta</span></div>
       ${spark(a.historico,a.cor)}
     </button>`}).join('');
   document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{sel=c.dataset.id;render()}));
@@ -251,7 +255,7 @@ function detalhe(){
   document.getElementById('detalhe').innerHTML = `
     <div>
       <div class="cab" style="--c:${a.cor}"><div class="av">${a.nome[0]}</div><div><h3>${a.nome}</h3><small style="color:var(--muted)">${a.cargo} · skill ${a.skill}</small></div></div>
-      <p>${a.descricao}${a.regime?` Regime atual: <b>${a.regime}</b>.`:''}</p>
+      <p>${a.descricao}${a.regime?` Regime atual: <b>${a.regime}</b>.`:''}${a.meta_rotulo&&D.daytrade?` Teste de ${D.daytrade.teste.inicio} a ${D.daytrade.teste.fim} (Brasília).`:''}</p>
       ${grafico(a)}
       <div class="nums" style="margin-top:16px">
         <div><small>Total</small><span class="mono ${cls(m.retorno_total)}">${pct(m.retorno_total)}</span></div>
