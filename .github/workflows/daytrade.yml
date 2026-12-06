@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "mesa-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daytrade/state
+          git add daytrade/state docs/daytrade.json
           git diff --cached --quiet || git commit -m "Day trade: rodada $(date -u +%FT%H:%M)"
           git pull --rebase -q || true
           git push
