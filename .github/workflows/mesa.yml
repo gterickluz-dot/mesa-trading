@@ -1,0 +1,55 @@
+name: Mesa de trading (simulado)
+
+on:
+  schedule:
+    - cron: "40 20 * * 1-5"   # 17h40 de Brasília, depois do fechamento da B3
+    - cron: "20 0 * * *"      # 21h20 de Brasília, depois do fechamento diário da cripto
+  workflow_dispatch:
+    inputs:
+      mercado:
+        description: "Qual mercado rodar"
+        type: choice
+        options: [TODOS, B3, CRIPTO]
+        default: TODOS
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mesa
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Escolher mercado
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mercado=${{ inputs.mercado }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "40 20 * * 1-5" ]; then
+            echo "mercado=B3" >> "$GITHUB_OUTPUT"
+          else
+            echo "mercado=CRIPTO" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rodar agentes
+        run: python -m mesa.motor --mercado ${{ steps.m.outputs.mercado }}
+
+      - name: Salvar estado e placar
+        run: |
+          git config user.name "mesa-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json docs/data.json README.md
+          git diff --cached --quiet || git commit -m "Mesa: rodada ${{ steps.m.outputs.mercado }} $(date -u +%F)"
+          git push
