@@ -23,18 +23,25 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python daytrade/engine.py
-      - name: Publicar escritório na HostGator
+      - name: Publicar escritório na Hostinger
+        continue-on-error: true
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
-          if [ -z "$FTP_SERVER" ]; then echo "FTP da HostGator ainda não configurado; pulando"; exit 0; fi
+          if [ -z "$FTP_SERVER" ]; then echo "FTP ainda não configurado; pulando"; exit 0; fi
+          falhou=0
           for f in index.html data.json daytrade.json; do
             if [ -f "docs/$f" ]; then
-              curl -sS --ssl-reqd --ftp-create-dirs --retry 2 -T "docs/$f" --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/$f" && echo "enviado: $f"
+              curl -sS --ssl-reqd --ftp-create-dirs --retry 2 -T "docs/$f" --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_SERVER/$f" && echo "enviado: $f" || falhou=1
             fi
           done
+          if [ "$falhou" = 1 ]; then
+            echo "Nomes que o certificado do FTP aceita:"
+            echo | openssl s_client -starttls ftp -connect "${FTP_SERVER%%/*}:21" 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName || true
+            exit 1
+          fi
       - name: Salvar estado
         run: |
           git config user.name "mesa-bot"
