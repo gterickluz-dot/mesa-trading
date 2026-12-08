@@ -34,5 +34,17 @@
  "07/12 06:00 satoshi: sinal em ETH",
  "07/12 06:15 satoshi: comprou ETH a US$ 1,510.6600",
  "07/12 07:00 turbo: vendeu XRP (stop) R$ -8.00",
- "07/12 07:00 satoshi: vendeu ETH (stop) R$ -52.87"
+ "07/12 07:00 satoshi: vendeu ETH (stop) R$ -52.87",
+ "07/12 15:15 satoshi: sinal em BTC",
+ "07/12 15:15 turbo: sinal em XRP",
+ "07/12 15:30 satoshi: comprou BTC a US$ 48,126.9414",
+ "07/12 15:30 turbo: comprou XRP a US$ 0.7994",
+ "07/12 17:00 turbo: vendeu XRP (stop) R$ -57.04",
+ "07/12 18:00 turbo: sinal em DOT",
+ "07/12 18:15 turbo: comprou DOT a US$ 0.5270",
+ "07/12 18:15 satoshi: vendeu BTC (stop) R$ -56.49",
+ "07/12 19:30 satoshi: sinal em BTC",
+ "07/12 19:45 satoshi: comprou BTC a US$ 47,904.9297",
+ "07/12 20:00 turbo: vendeu DOT (stop) R$ -8.00",
+ "07/12 20:00 satoshi: vendeu BTC (stop) R$ -48.54"
 ]
