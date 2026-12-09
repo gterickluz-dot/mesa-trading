@@ -412,5 +412,23 @@
   "reason": "stop",
   "side": "compra",
   "symbol": "ETH"
+ },
+ {
+  "account": "sim",
+  "agentId": "turbo",
+  "closedAt": "2026-12-08",
+  "closedTime": "19:00",
+  "currency": "USD",
+  "entry": 60.27,
+  "exit": 59.84,
+  "id": "turbo-SOL-202612081945",
+  "openedAt": "2026-12-08",
+  "openedTime": "16:45",
+  "pnl": -36.51,
+  "pnl_usd": -6.42,
+  "qty": 11.667255,
+  "reason": "tempo",
+  "side": "compra",
+  "symbol": "SOL"
  }
 ]
