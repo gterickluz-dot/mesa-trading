@@ -36,16 +36,16 @@ Nomes, metas, capital e cores ficam em `mesa/agentes.py`; as regras em `mesa/est
 Para testar sem internet: `python -m mesa.motor --sintetico --aquecer 60`.
 
 <!-- PLACAR -->
-### Placar da mesa — atualizado 2026-12-08T10:57:57+00:00 (UTC)
+### Placar da mesa — atualizado 2026-12-09T05:02:31+00:00 (UTC)
 
 | Agente | Mercado | Patrimônio | Mês | Meta | Total | Acerto | Status | Posições |
 |---|---|---:|---:|---:|---:|---:|---|---|
+| Caio Momento | B3 | R$ 10.018,09 | +0.18% | 2.5% | +0.18% | - | posicionado | VIVT3, SBSP3, SUZB3 |
 | Vera Rompimento | B3 | R$ 10.000,00 | +0.00% | 3.0% | +0.00% | - | aguardando sinal | - |
 | Dora Dividendos | B3 | R$ 10.000,00 | +0.00% | 1.5% | +0.00% | - | aguardando sinal | - |
 | Cris Regime | CRIPTO | R$ 10.000,00 | +0.00% | 4.0% | +0.00% | - | aguardando sinal | - |
 | Bia Explosão | CRIPTO | R$ 10.000,00 | +0.00% | 5.0% | +0.00% | - | aguardando sinal | - |
-| Teo Retorno | B3 | R$ 9.998,76 | -0.01% | 2.0% | -0.01% | - | posicionado | KLBN11 |
-| Caio Momento | B3 | R$ 9.995,04 | -0.05% | 2.5% | -0.05% | - | posicionado | VIVT3, SBSP3, SUZB3 |
+| Teo Retorno | B3 | R$ 9.957,42 | -0.43% | 2.0% | -0.43% | - | posicionado | KLBN11 |
 
-**Mesa inteira:** R$ 59.993,80 (-0.01% sobre R$ 60.000,00)
+**Mesa inteira:** R$ 59.975,51 (-0.04% sobre R$ 60.000,00)
 <!-- /PLACAR -->
