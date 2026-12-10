@@ -592,5 +592,23 @@
   "reason": "stop",
   "side": "compra",
   "symbol": "LINK"
+ },
+ {
+  "account": "sim",
+  "agentId": "turbo",
+  "closedAt": "2026-12-09",
+  "closedTime": "14:15",
+  "currency": "USD",
+  "entry": 0.54,
+  "exit": 0.54,
+  "id": "turbo-DOT-202612091500",
+  "openedAt": "2026-12-09",
+  "openedTime": "12:00",
+  "pnl": 5.38,
+  "pnl_usd": 0.94,
+  "qty": 1306.373702,
+  "reason": "tempo",
+  "side": "compra",
+  "symbol": "DOT"
  }
 ]
