@@ -36,7 +36,7 @@ Nomes, metas, capital e cores ficam em `mesa/agentes.py`; as regras em `mesa/est
 Para testar sem internet: `python -m mesa.motor --sintetico --aquecer 60`.
 
 <!-- PLACAR -->
-### Placar da mesa — atualizado 2026-12-11T10:37:15+00:00 (UTC)
+### Placar da mesa — atualizado 2026-12-11T15:12:40+00:00 (UTC)
 
 | Agente | Mercado | Patrimônio | Mês | Meta | Total | Acerto | Status | Posições |
 |---|---|---:|---:|---:|---:|---:|---|---|
