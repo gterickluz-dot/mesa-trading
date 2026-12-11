@@ -16,9 +16,13 @@
     {
      "data": "2026-12-09",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-10",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-09",
+   "ultima_barra": "2026-12-10",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -34,9 +38,9 @@
      "custo_total": 3317.5,
      "data_entrada": "2026-12-04",
      "maxima": 35.08000183105469,
-     "barras": 2,
+     "barras": 3,
      "motivo": "top 3 de momento (+15.5% em 3 meses)",
-     "preco_atual": 35.080002
+     "preco_atual": 34.700001
     },
     "SBSP3": {
      "qtd": 115,
@@ -44,9 +48,9 @@
      "custo_total": 3307.9,
      "data_entrada": "2026-12-04",
      "maxima": 28.75,
-     "barras": 2,
+     "barras": 3,
      "motivo": "top 3 de momento (+13.0% em 3 meses)",
-     "preco_atual": 28.16
+     "preco_atual": 27.559999
     },
     "SUZB3": {
      "qtd": 63,
@@ -54,9 +58,9 @@
      "custo_total": 3305.37,
      "data_entrada": "2026-12-04",
      "maxima": 52.439998626708984,
-     "barras": 1,
+     "barras": 2,
      "motivo": "top 3 de momento (+12.2% em 3 meses)",
-     "preco_atual": 50.57
+     "preco_atual": 50.34
     }
    },
    "trades": [
@@ -97,9 +101,13 @@
     {
      "data": "2026-12-09",
      "patrimonio": 9861.22
+    },
+    {
+     "data": "2026-12-10",
+     "patrimonio": 9741.25
     }
    ],
-   "ultima_barra": "2026-12-09",
+   "ultima_barra": "2026-12-10",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10018.087133012497,
@@ -124,9 +132,13 @@
     {
      "data": "2026-12-09",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-10",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-09",
+   "ultima_barra": "2026-12-10",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -134,17 +146,17 @@
    "metas": {}
   },
   "teo": {
-   "caixa": 7515.1782282052045,
+   "caixa": 7340.2505312428475,
    "posicoes": {
-    "KLBN11": {
-     "qtd": 159,
-     "preco_medio": 15.62,
-     "custo_total": 2484.82,
-     "data_entrada": "2026-12-04",
-     "maxima": 15.619999885559082,
-     "barras": 2,
+    "WEGE3": {
+     "qtd": 51,
+     "preco_medio": 47.529999,
+     "custo_total": 2425.24,
+     "data_entrada": "2026-12-10",
+     "maxima": 47.529998779296875,
+     "barras": 0,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 14.88
+     "preco_atual": 47.529999
     }
    },
    "trades": [
@@ -154,6 +166,24 @@
      "lado": "compra",
      "qtd": 159,
      "preco": 15.62,
+     "motivo": "fechou abaixo da banda de Bollinger"
+    },
+    {
+     "data": "2026-12-10",
+     "ticker": "KLBN11",
+     "lado": "venda",
+     "qtd": 159,
+     "preco": 14.16,
+     "motivo": "stop de 6%",
+     "resultado": -234.51,
+     "resultado_pct": -9.44
+    },
+    {
+     "data": "2026-12-10",
+     "ticker": "WEGE3",
+     "lado": "compra",
+     "qtd": 51,
+     "preco": 47.529999,
      "motivo": "fechou abaixo da banda de Bollinger"
     }
    ],
@@ -169,9 +199,13 @@
     {
      "data": "2026-12-09",
      "patrimonio": 9881.1
+    },
+    {
+     "data": "2026-12-10",
+     "patrimonio": 9764.28
     }
    ],
-   "ultima_barra": "2026-12-09",
+   "ultima_barra": "2026-12-10",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -247,6 +281,6 @@
    "metas": {}
   }
  },
- "atualizado_em": "2026-12-10T14:31:50+00:00",
+ "atualizado_em": "2026-12-11T10:37:15+00:00",
  "sintetico": false
 }
