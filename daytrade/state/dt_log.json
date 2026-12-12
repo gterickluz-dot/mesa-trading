@@ -100,5 +100,13 @@
  "09/12 11:45 turbo: sinal em DOT",
  "09/12 12:00 turbo: comprou DOT a US$ 0.5385",
  "09/12 12:15 turbo: vendeu LINK (stop) R$ -8.00",
- "09/12 14:00 turbo: vendeu DOT (tempo) R$ +5.38"
+ "09/12 14:00 turbo: vendeu DOT (tempo) R$ +5.38",
+ "11/12 20:30 satoshi: sinal em BTC",
+ "11/12 20:45 satoshi: comprou BTC a US$ 46,915.1094",
+ "11/12 22:15 satoshi: vendeu BTC (alvo) R$ +38.22",
+ "12/12 01:45 turbo: sinal em AVAX",
+ "12/12 02:00 turbo: comprou AVAX a US$ 5.9720",
+ "12/12 02:00 turbo: vendeu AVAX (stop) R$ -37.54",
+ "12/12 03:45 turbo: sinal em AVAX",
+ "12/12 04:00 turbo: comprou AVAX a US$ 5.9090"
 ]
