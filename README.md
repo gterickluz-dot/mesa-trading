@@ -36,7 +36,7 @@ Nomes, metas, capital e cores ficam em `mesa/agentes.py`; as regras em `mesa/est
 Para testar sem internet: `python -m mesa.motor --sintetico --aquecer 60`.
 
 <!-- PLACAR -->
-### Placar da mesa — atualizado 2026-12-11T15:12:40+00:00 (UTC)
+### Placar da mesa — atualizado 2026-12-12T10:45:22+00:00 (UTC)
 
 | Agente | Mercado | Patrimônio | Mês | Meta | Total | Acerto | Status | Posições |
 |---|---|---:|---:|---:|---:|---:|---|---|
@@ -44,8 +44,8 @@ Para testar sem internet: `python -m mesa.motor --sintetico --aquecer 60`.
 | Dora Dividendos | B3 | R$ 10.000,00 | +0.00% | 1.5% | +0.00% | - | aguardando sinal | - |
 | Cris Regime | CRIPTO | R$ 10.000,00 | +0.00% | 4.0% | +0.00% | - | aguardando sinal | - |
 | Bia Explosão | CRIPTO | R$ 10.000,00 | +0.00% | 5.0% | +0.00% | - | aguardando sinal | - |
-| Teo Retorno | B3 | R$ 9.764,28 | -2.36% | 2.0% | -2.36% | 0% | posicionado | WEGE3 |
-| Caio Momento | B3 | R$ 9.741,25 | -2.59% | 2.5% | -2.59% | - | posicionado | VIVT3, SBSP3, SUZB3 |
+| Caio Momento | B3 | R$ 9.812,98 | -1.87% | 2.5% | -1.87% | - | posicionado | VIVT3, SBSP3, SUZB3 |
+| Teo Retorno | B3 | R$ 9.759,30 | -2.41% | 2.0% | -2.41% | 0% | posicionado | WEGE3, PRIO3, ABEV3 |
 
-**Mesa inteira:** R$ 59.505,53 (-0.82% sobre R$ 60.000,00)
+**Mesa inteira:** R$ 59.572,28 (-0.71% sobre R$ 60.000,00)
 <!-- /PLACAR -->
