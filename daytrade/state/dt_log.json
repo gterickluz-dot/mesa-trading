@@ -144,5 +144,14 @@
  "16/12 21:30 satoshi: comprou BTC a US$ 44,170.9492",
  "16/12 22:30 satoshi: vendeu BTC (alvo) R$ +73.09",
  "17/12 02:15 satoshi: sinal em ETH",
- "17/12 02:30 satoshi: comprou ETH a US$ 1,401.0500"
+ "17/12 02:30 satoshi: comprou ETH a US$ 1,401.0500",
+ "17/12 05:45 satoshi: vendeu ETH (stop) R$ -9.97",
+ "17/12 06:15 satoshi: sinal em ETH",
+ "17/12 06:30 satoshi: comprou ETH a US$ 1,411.8400",
+ "17/12 08:00 satoshi: vendeu ETH (alvo) R$ +43.39",
+ "17/12 08:00 satoshi: sinal em ETH",
+ "17/12 08:15 satoshi: comprou ETH a US$ 1,434.1600",
+ "17/12 10:30 satoshi: vendeu ETH (stop) R$ -10.00",
+ "17/12 10:45 satoshi: sinal em ETH",
+ "17/12 11:00 satoshi: comprou ETH a US$ 1,445.9200"
 ]
