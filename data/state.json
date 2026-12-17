@@ -36,9 +36,13 @@
     {
      "data": "2026-12-16",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-17",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-16",
+   "ultima_barra": "2026-12-17",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -53,10 +57,10 @@
      "preco_medio": 34.540001,
      "custo_total": 3317.5,
      "data_entrada": "2026-12-04",
-     "maxima": 35.119998931884766,
-     "barras": 7,
+     "maxima": 35.2599983215332,
+     "barras": 8,
      "motivo": "top 3 de momento (+15.5% em 3 meses)",
-     "preco_atual": 34.950001
+     "preco_atual": 35.259998
     },
     "SUZB3": {
      "qtd": 63,
@@ -64,9 +68,9 @@
      "custo_total": 3305.37,
      "data_entrada": "2026-12-04",
      "maxima": 52.439998626708984,
-     "barras": 6,
+     "barras": 7,
      "motivo": "top 3 de momento (+12.2% em 3 meses)",
-     "preco_atual": 47.919998
+     "preco_atual": 46.669998
     }
    },
    "trades": [
@@ -137,9 +141,13 @@
     {
      "data": "2026-12-16",
      "patrimonio": 9631.89
+    },
+    {
+     "data": "2026-12-17",
+     "patrimonio": 9582.9
     }
    ],
-   "ultima_barra": "2026-12-16",
+   "ultima_barra": "2026-12-17",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10018.087133012497,
@@ -184,9 +192,13 @@
     {
      "data": "2026-12-16",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-17",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-16",
+   "ultima_barra": "2026-12-17",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -202,19 +214,19 @@
      "custo_total": 2425.24,
      "data_entrada": "2026-12-10",
      "maxima": 47.529998779296875,
-     "barras": 4,
+     "barras": 5,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 46.669998
+     "preco_atual": 47.0
     },
     "PRIO3": {
      "qtd": 44,
      "preco_medio": 55.07,
      "custo_total": 2424.29,
      "data_entrada": "2026-12-11",
-     "maxima": 55.70000076293945,
-     "barras": 3,
+     "maxima": 56.150001525878906,
+     "barras": 4,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 54.5
+     "preco_atual": 56.150002
     },
     "ABEV3": {
      "qtd": 157,
@@ -222,19 +234,19 @@
      "custo_total": 2436.29,
      "data_entrada": "2026-12-11",
      "maxima": 15.569999694824219,
-     "barras": 3,
+     "barras": 4,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 15.51
+     "preco_atual": 15.33
     },
     "GGBR4": {
      "qtd": 103,
      "preco_medio": 23.6,
      "custo_total": 2432.02,
      "data_entrada": "2026-12-14",
-     "maxima": 23.600000381469727,
-     "barras": 2,
+     "maxima": 24.020000457763672,
+     "barras": 3,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 23.57
+     "preco_atual": 24.02
     }
    },
    "trades": [
@@ -321,9 +333,13 @@
     {
      "data": "2026-12-16",
      "patrimonio": 9688.61
+    },
+    {
+     "data": "2026-12-17",
+     "patrimonio": 9796.13
     }
    ],
-   "ultima_barra": "2026-12-16",
+   "ultima_barra": "2026-12-17",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -447,6 +463,6 @@
    "metas": {}
   }
  },
- "atualizado_em": "2026-12-17T05:56:43+00:00",
+ "atualizado_em": "2026-12-17T23:52:21+00:00",
  "sintetico": false
 }
