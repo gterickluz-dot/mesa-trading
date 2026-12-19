@@ -952,5 +952,23 @@
   "reason": "stop",
   "side": "compra",
   "symbol": "ETH"
+ },
+ {
+  "account": "sim",
+  "agentId": "satoshi",
+  "closedAt": "2026-12-18",
+  "closedTime": "21:45",
+  "currency": "USD",
+  "entry": 1495.98,
+  "exit": 1534.65,
+  "id": "satoshi-ETH-202612181600",
+  "openedAt": "2026-12-18",
+  "openedTime": "13:00",
+  "pnl": 92.51,
+  "pnl_usd": 16.29,
+  "qty": 0.457179,
+  "reason": "alvo",
+  "side": "compra",
+  "symbol": "ETH"
  }
 ]
