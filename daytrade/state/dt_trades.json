@@ -970,5 +970,41 @@
   "reason": "alvo",
   "side": "compra",
   "symbol": "ETH"
+ },
+ {
+  "account": "sim",
+  "agentId": "satoshi",
+  "closedAt": "2026-12-19",
+  "closedTime": "00:00",
+  "currency": "USD",
+  "entry": 1543.2,
+  "exit": 1554.08,
+  "id": "satoshi-ETH-202612190045",
+  "openedAt": "2026-12-18",
+  "openedTime": "21:45",
+  "pnl": 21.23,
+  "pnl_usd": 3.74,
+  "qty": 0.480394,
+  "reason": "fim do dia",
+  "side": "compra",
+  "symbol": "ETH"
+ },
+ {
+  "account": "sim",
+  "agentId": "satoshi",
+  "closedAt": "2026-12-19",
+  "closedTime": "05:30",
+  "currency": "USD",
+  "entry": 1566.12,
+  "exit": 1587.62,
+  "id": "satoshi-ETH-202612190600",
+  "openedAt": "2026-12-19",
+  "openedTime": "03:00",
+  "pnl": 58.56,
+  "pnl_usd": 10.31,
+  "qty": 0.562256,
+  "reason": "alvo",
+  "side": "compra",
+  "symbol": "ETH"
  }
 ]
