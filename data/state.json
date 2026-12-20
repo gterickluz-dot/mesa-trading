@@ -418,9 +418,13 @@
     {
      "data": "2026-12-17",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-18",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-17",
+   "ultima_barra": "2026-12-18",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -485,9 +489,13 @@
     {
      "data": "2026-12-17",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-18",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-17",
+   "ultima_barra": "2026-12-18",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -495,6 +503,6 @@
    "metas": {}
   }
  },
- "atualizado_em": "2026-12-19T05:17:42+00:00",
+ "atualizado_em": "2026-12-20T05:07:05+00:00",
  "sintetico": false
 }
