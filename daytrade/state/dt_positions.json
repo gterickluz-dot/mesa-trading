@@ -1,7 +1,7 @@
 [
  {
   "agentId": "satoshi",
-  "bars": 4,
+  "bars": 15,
   "entry": 1561.18994140625,
   "max_bars": null,
   "openedAt": "2026-12-19T21:45:00",
