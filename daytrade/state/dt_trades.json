@@ -1060,5 +1060,23 @@
   "reason": "stop",
   "side": "compra",
   "symbol": "BTC"
+ },
+ {
+  "account": "sim",
+  "agentId": "satoshi",
+  "closedAt": "2026-12-20",
+  "closedTime": "18:45",
+  "currency": "USD",
+  "entry": 46793.67,
+  "exit": 46428.36,
+  "id": "satoshi-BTC-202612201715",
+  "openedAt": "2026-12-20",
+  "openedTime": "14:15",
+  "pnl": -49.0,
+  "pnl_usd": -8.67,
+  "qty": 0.018905,
+  "reason": "stop",
+  "side": "compra",
+  "symbol": "BTC"
  }
 ]
