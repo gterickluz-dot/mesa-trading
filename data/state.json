@@ -56,9 +56,13 @@
     {
      "data": "2026-12-23",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-29",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-23",
+   "ultima_barra": "2026-12-29",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -66,7 +70,7 @@
    "metas": {}
   },
   "caio": {
-   "caixa": 3044.2210320787435,
+   "caixa": 3.4412930765161036,
    "posicoes": {
     "VIVT3": {
      "qtd": 96,
@@ -74,9 +78,9 @@
      "custo_total": 3317.5,
      "data_entrada": "2026-12-04",
      "maxima": 36.099998474121094,
-     "barras": 12,
+     "barras": 13,
      "motivo": "top 3 de momento (+15.5% em 3 meses)",
-     "preco_atual": 36.099998
+     "preco_atual": 35.779999
     },
     "CMIG4": {
      "qtd": 285,
@@ -84,9 +88,19 @@
      "custo_total": 3227.81,
      "data_entrada": "2026-12-21",
      "maxima": 11.319999694824219,
-     "barras": 2,
+     "barras": 3,
      "motivo": "top 3 de momento (+1.6% em 3 meses)",
-     "preco_atual": 10.87
+     "preco_atual": 10.89
+    },
+    "GGBR4": {
+     "qtd": 119,
+     "preco_medio": 25.540001,
+     "custo_total": 3040.78,
+     "data_entrada": "2026-12-29",
+     "maxima": 25.540000915527344,
+     "barras": 0,
+     "motivo": "top 3 de momento (+4.7% em 3 meses)",
+     "preco_atual": 25.540001
     }
    },
    "trades": [
@@ -141,6 +155,14 @@
      "qtd": 285,
      "preco": 11.32,
      "motivo": "top 3 de momento (+1.6% em 3 meses)"
+    },
+    {
+     "data": "2026-12-29",
+     "ticker": "GGBR4",
+     "lado": "compra",
+     "qtd": 119,
+     "preco": 25.540001,
+     "motivo": "top 3 de momento (+4.7% em 3 meses)"
     }
    ],
    "historico": [
@@ -195,15 +217,19 @@
     {
      "data": "2026-12-23",
      "patrimonio": 9607.77
+    },
+    {
+     "data": "2026-12-29",
+     "patrimonio": 9581.23
     }
    ],
-   "ultima_barra": "2026-12-23",
+   "ultima_barra": "2026-12-29",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10018.087133012497,
    "pausado": false,
    "metas": {},
-   "ultima_rotacao": "2026-52",
+   "ultima_rotacao": "2026-53",
    "alvo_tamanho": 3
   },
   "dora": {
@@ -262,9 +288,13 @@
     {
      "data": "2026-12-23",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-29",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-23",
+   "ultima_barra": "2026-12-29",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -272,47 +302,17 @@
    "metas": {}
   },
   "teo": {
-   "caixa": 47.65599441385257,
+   "caixa": 7724.026063887119,
    "posicoes": {
-    "WEGE3": {
-     "qtd": 51,
-     "preco_medio": 47.529999,
-     "custo_total": 2425.24,
-     "data_entrada": "2026-12-10",
-     "maxima": 47.63999938964844,
-     "barras": 9,
-     "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 47.09
-    },
-    "PRIO3": {
-     "qtd": 44,
-     "preco_medio": 55.07,
-     "custo_total": 2424.29,
-     "data_entrada": "2026-12-11",
-     "maxima": 56.75,
-     "barras": 8,
-     "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 56.529999
-    },
     "ABEV3": {
      "qtd": 157,
      "preco_medio": 15.51,
      "custo_total": 2436.29,
      "data_entrada": "2026-12-11",
      "maxima": 15.569999694824219,
-     "barras": 8,
+     "barras": 9,
      "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 14.99
-    },
-    "GGBR4": {
-     "qtd": 103,
-     "preco_medio": 23.6,
-     "custo_total": 2432.02,
-     "data_entrada": "2026-12-14",
-     "maxima": 24.739999771118164,
-     "barras": 7,
-     "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 24.74
+     "preco_atual": 15.03
     }
    },
    "trades": [
@@ -365,6 +365,36 @@
      "qtd": 103,
      "preco": 23.6,
      "motivo": "fechou abaixo da banda de Bollinger"
+    },
+    {
+     "data": "2026-12-29",
+     "ticker": "WEGE3",
+     "lado": "venda",
+     "qtd": 51,
+     "preco": 47.290001,
+     "motivo": "tempo esgotado (10 dias)",
+     "resultado": -14.66,
+     "resultado_pct": -0.6
+    },
+    {
+     "data": "2026-12-29",
+     "ticker": "PRIO3",
+     "lado": "venda",
+     "qtd": 44,
+     "preco": 59.950001,
+     "motivo": "voltou à média de 20",
+     "resultado": 212.19,
+     "resultado_pct": 8.75
+    },
+    {
+     "data": "2026-12-29",
+     "ticker": "GGBR4",
+     "lado": "venda",
+     "qtd": 103,
+     "preco": 25.540001,
+     "motivo": "voltou à média de 20",
+     "resultado": 197.28,
+     "resultado_pct": 8.11
     }
    ],
    "historico": [
@@ -419,12 +449,16 @@
     {
      "data": "2026-12-23",
      "patrimonio": 9838.22
+    },
+    {
+     "data": "2026-12-29",
+     "patrimonio": 10083.74
     }
    ],
-   "ultima_barra": "2026-12-23",
+   "ultima_barra": "2026-12-29",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
-   "pico_mes": 10000.0,
+   "pico_mes": 10083.736021963596,
    "pausado": false,
    "metas": {}
   },
@@ -641,6 +675,6 @@
    "metas": {}
   }
  },
- "atualizado_em": "2026-12-29T07:14:00+00:00",
+ "atualizado_em": "2026-12-30T01:35:37+00:00",
  "sintetico": false
 }
