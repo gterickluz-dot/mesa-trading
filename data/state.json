@@ -60,9 +60,13 @@
     {
      "data": "2026-12-29",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-30",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-29",
+   "ultima_barra": "2026-12-30",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -78,9 +82,9 @@
      "custo_total": 3317.5,
      "data_entrada": "2026-12-04",
      "maxima": 36.099998474121094,
-     "barras": 13,
+     "barras": 14,
      "motivo": "top 3 de momento (+15.5% em 3 meses)",
-     "preco_atual": 35.779999
+     "preco_atual": 35.669998
     },
     "CMIG4": {
      "qtd": 285,
@@ -88,9 +92,9 @@
      "custo_total": 3227.81,
      "data_entrada": "2026-12-21",
      "maxima": 11.319999694824219,
-     "barras": 3,
+     "barras": 4,
      "motivo": "top 3 de momento (+1.6% em 3 meses)",
-     "preco_atual": 10.89
+     "preco_atual": 10.91
     },
     "GGBR4": {
      "qtd": 119,
@@ -98,9 +102,9 @@
      "custo_total": 3040.78,
      "data_entrada": "2026-12-29",
      "maxima": 25.540000915527344,
-     "barras": 0,
+     "barras": 1,
      "motivo": "top 3 de momento (+4.7% em 3 meses)",
-     "preco_atual": 25.540001
+     "preco_atual": 25.41
     }
    },
    "trades": [
@@ -221,9 +225,13 @@
     {
      "data": "2026-12-29",
      "patrimonio": 9581.23
+    },
+    {
+     "data": "2026-12-30",
+     "patrimonio": 9560.9
     }
    ],
-   "ultima_barra": "2026-12-29",
+   "ultima_barra": "2026-12-30",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10018.087133012497,
@@ -292,9 +300,13 @@
     {
      "data": "2026-12-29",
      "patrimonio": 10000.0
+    },
+    {
+     "data": "2026-12-30",
+     "patrimonio": 10000.0
     }
    ],
-   "ultima_barra": "2026-12-29",
+   "ultima_barra": "2026-12-30",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10000.0,
@@ -302,19 +314,8 @@
    "metas": {}
   },
   "teo": {
-   "caixa": 7724.026063887119,
-   "posicoes": {
-    "ABEV3": {
-     "qtd": 157,
-     "preco_medio": 15.51,
-     "custo_total": 2436.29,
-     "data_entrada": "2026-12-11",
-     "maxima": 15.569999694824219,
-     "barras": 9,
-     "motivo": "fechou abaixo da banda de Bollinger",
-     "preco_atual": 15.03
-    }
-   },
+   "caixa": 10082.556166984557,
+   "posicoes": {},
    "trades": [
     {
      "data": "2026-12-04",
@@ -395,6 +396,16 @@
      "motivo": "voltou à média de 20",
      "resultado": 197.28,
      "resultado_pct": 8.11
+    },
+    {
+     "data": "2026-12-30",
+     "ticker": "ABEV3",
+     "lado": "venda",
+     "qtd": 157,
+     "preco": 15.03,
+     "motivo": "tempo esgotado (10 dias)",
+     "resultado": -77.76,
+     "resultado_pct": -3.19
     }
    ],
    "historico": [
@@ -453,9 +464,13 @@
     {
      "data": "2026-12-29",
      "patrimonio": 10083.74
+    },
+    {
+     "data": "2026-12-30",
+     "patrimonio": 10082.56
     }
    ],
-   "ultima_barra": "2026-12-29",
+   "ultima_barra": "2026-12-30",
    "mes_ref": "2026-12",
    "patrimonio_inicio_mes": 10000.0,
    "pico_mes": 10083.736021963596,
@@ -675,6 +690,6 @@
    "metas": {}
   }
  },
- "atualizado_em": "2026-12-30T06:35:32+00:00",
+ "atualizado_em": "2026-12-31T01:18:57+00:00",
  "sintetico": false
 }
